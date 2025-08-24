@@ -18,7 +18,1198 @@ definitions:
         example: pong
         type: string
     type: object
-host: localhost:8080
+  model.APIResponse:
+    properties:
+      code:
+        example: 200
+        type: integer
+      data: {}
+      message:
+        example: 操作成功
+        type: string
+    type: object
+  model.CategoryStats:
+    properties:
+      amount:
+        type: number
+      count:
+        type: integer
+    type: object
+  model.CreateExpenseRequest:
+    properties:
+      amount:
+        type: number
+      category:
+        type: string
+      date:
+        type: string
+      description:
+        type: string
+      project_id:
+        type: integer
+      supplier:
+        type: string
+    required:
+    - amount
+    - project_id
+    type: object
+  model.CreateIncomeRequest:
+    properties:
+      amount:
+        type: number
+      date:
+        type: string
+      invoice_id:
+        type: integer
+      notes:
+        type: string
+      payment_method:
+        type: string
+    required:
+    - amount
+    - invoice_id
+    type: object
+  model.CreateInvoiceRequest:
+    properties:
+      amount:
+        type: number
+      due_date:
+        type: string
+      invoice_number:
+        type: string
+      issued_date:
+        type: string
+      notes:
+        type: string
+      quote_id:
+        type: integer
+    required:
+    - quote_id
+    type: object
+  model.CreateUserRequest:
+    properties:
+      email:
+        example: john@example.com
+        type: string
+      first_name:
+        example: John
+        maxLength: 50
+        type: string
+      last_name:
+        example: Doe
+        maxLength: 50
+        type: string
+      password:
+        example: password123
+        minLength: 6
+        type: string
+      phone:
+        example: "+1234567890"
+        maxLength: 20
+        type: string
+      role:
+        enum:
+        - admin
+        - user
+        example: user
+        type: string
+      username:
+        example: johndoe
+        maxLength: 50
+        minLength: 3
+        type: string
+    required:
+    - email
+    - password
+    - username
+    type: object
+  model.Customer:
+    properties:
+      address:
+        example: 北京市朝阳区某某街道123号
+        type: string
+      created_at:
+        type: string
+      email:
+        example: zhangsan@example.com
+        type: string
+      id:
+        example: 1
+        type: integer
+      name:
+        example: 张三
+        type: string
+      notes:
+        example: VIP客户，优先处理
+        type: string
+      phone:
+        example: "13800138000"
+        type: string
+      updated_at:
+        type: string
+    required:
+    - name
+    type: object
+  model.CustomerCreateRequest:
+    properties:
+      address:
+        example: 北京市朝阳区某某街道123号
+        type: string
+      email:
+        example: zhangsan@example.com
+        type: string
+      name:
+        example: 张三
+        type: string
+      notes:
+        example: VIP客户，优先处理
+        type: string
+      phone:
+        example: "13800138000"
+        type: string
+    required:
+    - name
+    type: object
+  model.CustomerListResponse:
+    properties:
+      customers:
+        items:
+          $ref: '#/definitions/model.CustomerResponse'
+        type: array
+      limit:
+        example: 10
+        type: integer
+      page:
+        example: 1
+        type: integer
+      pages:
+        example: 10
+        type: integer
+      total:
+        example: 100
+        type: integer
+    type: object
+  model.CustomerResponse:
+    properties:
+      address:
+        example: 北京市朝阳区某某街道123号
+        type: string
+      created_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      email:
+        example: zhangsan@example.com
+        type: string
+      id:
+        example: 1
+        type: integer
+      name:
+        example: 张三
+        type: string
+      notes:
+        example: VIP客户，优先处理
+        type: string
+      phone:
+        example: "13800138000"
+        type: string
+      updated_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+    type: object
+  model.CustomerStats:
+    properties:
+      new_this_month:
+        example: 12
+        type: integer
+      recent_customers:
+        items:
+          $ref: '#/definitions/model.CustomerResponse'
+        type: array
+      total_customers:
+        example: 150
+        type: integer
+      with_address:
+        example: 80
+        type: integer
+      with_email:
+        example: 100
+        type: integer
+      with_phone:
+        example: 120
+        type: integer
+    type: object
+  model.CustomerUpdateRequest:
+    properties:
+      address:
+        example: 北京市朝阳区某某街道123号
+        type: string
+      email:
+        example: zhangsan@example.com
+        type: string
+      name:
+        example: 张三
+        type: string
+      notes:
+        example: VIP客户，优先处理
+        type: string
+      phone:
+        example: "13800138000"
+        type: string
+    type: object
+  model.ErrorResponse:
+    properties:
+      code:
+        example: 401
+        type: integer
+      error:
+        example: Invalid credentials
+        type: string
+      message:
+        example: Username or password is incorrect
+        type: string
+    type: object
+  model.Expense:
+    properties:
+      amount:
+        type: number
+      category:
+        type: string
+      created_at:
+        type: string
+      date:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      project:
+        allOf:
+        - $ref: '#/definitions/model.Project'
+        description: 关联关系
+      project_id:
+        type: integer
+      supplier:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  model.ExpenseListResponse:
+    properties:
+      expenses:
+        items:
+          $ref: '#/definitions/model.ExpenseResponse'
+        type: array
+      page:
+        type: integer
+      page_size:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  model.ExpenseResponse:
+    properties:
+      amount:
+        type: number
+      category:
+        type: string
+      created_at:
+        type: string
+      customer_name:
+        type: string
+      date:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      project:
+        allOf:
+        - $ref: '#/definitions/model.Project'
+        description: 关联关系
+      project_id:
+        type: integer
+      project_name:
+        type: string
+      supplier:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  model.ExpenseSearchRequest:
+    properties:
+      amount_max:
+        type: number
+      amount_min:
+        type: number
+      category:
+        type: string
+      date_from:
+        type: string
+      date_to:
+        type: string
+      description:
+        type: string
+      page:
+        type: integer
+      page_size:
+        type: integer
+      project_id:
+        type: integer
+      supplier:
+        type: string
+    type: object
+  model.ExpenseStats:
+    properties:
+      amount_this_month:
+        type: number
+      average_amount:
+        type: number
+      category_stats:
+        additionalProperties:
+          $ref: '#/definitions/model.CategoryStats'
+        type: object
+      expenses_this_month:
+        type: integer
+      monthly_stats:
+        items:
+          $ref: '#/definitions/model.MonthlyExpenseStats'
+        type: array
+      project_expense_stats:
+        items:
+          $ref: '#/definitions/model.ProjectExpenseStats'
+        type: array
+      supplier_stats:
+        items:
+          $ref: '#/definitions/model.SupplierStats'
+        type: array
+      total_amount:
+        type: number
+      total_expenses:
+        type: integer
+    type: object
+  model.Income:
+    properties:
+      amount:
+        type: number
+      created_at:
+        type: string
+      date:
+        type: string
+      id:
+        type: integer
+      invoice:
+        allOf:
+        - $ref: '#/definitions/model.Invoice'
+        description: 关联关系
+      invoice_id:
+        type: integer
+      notes:
+        type: string
+      payment_method:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  model.IncomeListResponse:
+    properties:
+      incomes:
+        items:
+          $ref: '#/definitions/model.IncomeResponse'
+        type: array
+      page:
+        type: integer
+      page_size:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  model.IncomeResponse:
+    properties:
+      amount:
+        type: number
+      created_at:
+        type: string
+      customer_name:
+        type: string
+      date:
+        type: string
+      id:
+        type: integer
+      invoice:
+        allOf:
+        - $ref: '#/definitions/model.Invoice'
+        description: 关联关系
+      invoice_id:
+        type: integer
+      invoice_number:
+        type: string
+      notes:
+        type: string
+      payment_method:
+        type: string
+      project_name:
+        type: string
+      quote_number:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  model.IncomeSearchRequest:
+    properties:
+      amount_max:
+        type: number
+      amount_min:
+        type: number
+      date_from:
+        type: string
+      date_to:
+        type: string
+      invoice_id:
+        type: integer
+      page:
+        type: integer
+      page_size:
+        type: integer
+      payment_method:
+        type: string
+    type: object
+  model.IncomeStats:
+    properties:
+      amount_this_month:
+        type: number
+      average_amount:
+        type: number
+      incomes_this_month:
+        type: integer
+      monthly_stats:
+        items:
+          $ref: '#/definitions/model.MonthlyIncomeStats'
+        type: array
+      payment_method_stats:
+        additionalProperties:
+          $ref: '#/definitions/model.PaymentStats'
+        type: object
+      total_amount:
+        type: number
+      total_incomes:
+        type: integer
+    type: object
+  model.Invoice:
+    properties:
+      amount:
+        type: number
+      created_at:
+        type: string
+      due_date:
+        type: string
+      id:
+        type: integer
+      incomes:
+        items:
+          $ref: '#/definitions/model.Income'
+        type: array
+      invoice_number:
+        type: string
+      issued_date:
+        type: string
+      notes:
+        type: string
+      paid_amount:
+        type: number
+      quote:
+        allOf:
+        - $ref: '#/definitions/model.Quote'
+        description: 关联关系
+      quote_id:
+        type: integer
+      status:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  model.InvoiceListResponse:
+    properties:
+      invoices:
+        items:
+          $ref: '#/definitions/model.InvoiceResponse'
+        type: array
+      page:
+        type: integer
+      page_size:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  model.InvoiceResponse:
+    properties:
+      amount:
+        type: number
+      created_at:
+        type: string
+      customer_name:
+        type: string
+      due_date:
+        type: string
+      id:
+        type: integer
+      incomes:
+        items:
+          $ref: '#/definitions/model.Income'
+        type: array
+      invoice_number:
+        type: string
+      is_overdue:
+        type: boolean
+      issued_date:
+        type: string
+      notes:
+        type: string
+      paid_amount:
+        type: number
+      project_name:
+        type: string
+      quote:
+        allOf:
+        - $ref: '#/definitions/model.Quote'
+        description: 关联关系
+      quote_id:
+        type: integer
+      quote_number:
+        type: string
+      remaining_amount:
+        type: number
+      status:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  model.InvoiceSearchRequest:
+    properties:
+      due_from:
+        type: string
+      due_to:
+        type: string
+      invoice_number:
+        type: string
+      issued_from:
+        type: string
+      issued_to:
+        type: string
+      page:
+        type: integer
+      page_size:
+        type: integer
+      quote_id:
+        type: integer
+      status:
+        type: string
+    type: object
+  model.InvoiceStats:
+    properties:
+      overdue_amount:
+        type: number
+      overdue_invoices:
+        type: integer
+      paid_amount:
+        type: number
+      paid_invoices:
+        type: integer
+      partially_paid_invoices:
+        type: integer
+      total_amount:
+        type: number
+      total_invoices:
+        type: integer
+      unpaid_amount:
+        type: number
+      unpaid_invoices:
+        type: integer
+    type: object
+  model.LineItem:
+    properties:
+      category:
+        example: material
+        type: string
+      created_at:
+        type: string
+      description:
+        example: Replace Entrance Door
+        type: string
+      id:
+        example: 1
+        type: integer
+      notes:
+        example: High quality wooden door with glass panel
+        type: string
+      project:
+        allOf:
+        - $ref: '#/definitions/model.Project'
+        description: 关联关系
+      project_id:
+        example: 1
+        type: integer
+      quantity:
+        example: 2
+        type: number
+      total_price:
+        description: 计算字段，只读
+        example: 1700
+        type: number
+      unit_price:
+        example: 850
+        type: number
+      updated_at:
+        type: string
+    required:
+    - description
+    type: object
+  model.LineItemCreateRequest:
+    properties:
+      category:
+        enum:
+        - material
+        - labor
+        - other
+        example: material
+        type: string
+      description:
+        example: Replace Entrance Door
+        type: string
+      notes:
+        example: High quality wooden door with glass panel
+        type: string
+      project_id:
+        example: 1
+        type: integer
+      quantity:
+        example: 2
+        type: number
+      unit_price:
+        example: 850
+        minimum: 0
+        type: number
+    required:
+    - description
+    - project_id
+    - quantity
+    - unit_price
+    type: object
+  model.LineItemListResponse:
+    properties:
+      limit:
+        example: 10
+        type: integer
+      line_items:
+        items:
+          $ref: '#/definitions/model.LineItemResponse'
+        type: array
+      page:
+        example: 1
+        type: integer
+      pages:
+        example: 3
+        type: integer
+      total:
+        example: 25
+        type: integer
+    type: object
+  model.LineItemResponse:
+    properties:
+      category:
+        example: material
+        type: string
+      created_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      description:
+        example: Replace Entrance Door
+        type: string
+      id:
+        example: 1
+        type: integer
+      notes:
+        example: High quality wooden door with glass panel
+        type: string
+      project_id:
+        example: 1
+        type: integer
+      quantity:
+        example: 2
+        type: number
+      total_price:
+        example: 1700
+        type: number
+      unit_price:
+        example: 850
+        type: number
+      updated_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+    type: object
+  model.LineItemUpdateRequest:
+    properties:
+      category:
+        enum:
+        - material
+        - labor
+        - other
+        example: material
+        type: string
+      description:
+        example: Replace Entrance Door
+        type: string
+      notes:
+        example: High quality wooden door with glass panel
+        type: string
+      quantity:
+        example: 2
+        type: number
+      unit_price:
+        example: 850
+        minimum: 0
+        type: number
+    type: object
+  model.LoginRequest:
+    properties:
+      password:
+        example: password
+        type: string
+      username:
+        example: admin
+        type: string
+    required:
+    - password
+    - username
+    type: object
+  model.LoginResponse:
+    properties:
+      expires_at:
+        example: "2023-12-31T23:59:59Z"
+        type: string
+      token:
+        example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        type: string
+      user:
+        $ref: '#/definitions/model.User'
+    type: object
+  model.MonthlyExpenseStats:
+    properties:
+      amount:
+        type: number
+      count:
+        type: integer
+      month:
+        type: integer
+      year:
+        type: integer
+    type: object
+  model.MonthlyIncomeStats:
+    properties:
+      amount:
+        type: number
+      count:
+        type: integer
+      month:
+        type: integer
+      year:
+        type: integer
+    type: object
+  model.PaymentStats:
+    properties:
+      amount:
+        type: number
+      count:
+        type: integer
+    type: object
+  model.Project:
+    properties:
+      created_at:
+        type: string
+      customer:
+        allOf:
+        - $ref: '#/definitions/model.Customer'
+        description: 关联关系
+      customer_id:
+        example: 1
+        type: integer
+      description:
+        example: 包括橱柜安装、瓷砖铺设、水电改造
+        type: string
+      end_date:
+        example: "2024-02-15T00:00:00Z"
+        type: string
+      gst:
+        example: 227.32
+        type: number
+      id:
+        example: 1
+        type: integer
+      line_items:
+        items:
+          $ref: '#/definitions/model.LineItem'
+        type: array
+      name:
+        example: 厨房装修项目
+        type: string
+      start_date:
+        example: "2024-01-15T00:00:00Z"
+        type: string
+      status:
+        example: pending
+        type: string
+      subtotal:
+        example: 2273.18
+        type: number
+      total_cost:
+        example: 2500.5
+        type: number
+      updated_at:
+        type: string
+    required:
+    - name
+    type: object
+  model.ProjectCreateRequest:
+    properties:
+      customer_id:
+        example: 1
+        type: integer
+      description:
+        example: 包括橱柜安装、瓷砖铺设、水电改造
+        type: string
+      end_date:
+        example: "2024-02-15T00:00:00Z"
+        type: string
+      gst:
+        example: 227.32
+        type: number
+      name:
+        example: 厨房装修项目
+        type: string
+      start_date:
+        example: "2024-01-15T00:00:00Z"
+        type: string
+      status:
+        enum:
+        - pending
+        - ongoing
+        - completed
+        example: pending
+        type: string
+      subtotal:
+        example: 2273.18
+        type: number
+      total_cost:
+        example: 2500.5
+        type: number
+    required:
+    - customer_id
+    - name
+    type: object
+  model.ProjectExpenseStats:
+    properties:
+      amount:
+        type: number
+      count:
+        type: integer
+      customer_name:
+        type: string
+      project_id:
+        type: integer
+      project_name:
+        type: string
+    type: object
+  model.ProjectListResponse:
+    properties:
+      limit:
+        example: 10
+        type: integer
+      page:
+        example: 1
+        type: integer
+      pages:
+        example: 5
+        type: integer
+      projects:
+        items:
+          $ref: '#/definitions/model.ProjectResponse'
+        type: array
+      total:
+        example: 50
+        type: integer
+    type: object
+  model.ProjectResponse:
+    properties:
+      created_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      customer:
+        $ref: '#/definitions/model.CustomerResponse'
+      customer_id:
+        example: 1
+        type: integer
+      description:
+        example: 包括橱柜安装、瓷砖铺设、水电改造
+        type: string
+      end_date:
+        example: "2024-02-15T00:00:00Z"
+        type: string
+      gst:
+        example: 227.32
+        type: number
+      id:
+        example: 1
+        type: integer
+      line_items:
+        items:
+          $ref: '#/definitions/model.LineItemResponse'
+        type: array
+      name:
+        example: 厨房装修项目
+        type: string
+      start_date:
+        example: "2024-01-15T00:00:00Z"
+        type: string
+      status:
+        example: pending
+        type: string
+      subtotal:
+        example: 2273.18
+        type: number
+      total_cost:
+        example: 2500.5
+        type: number
+      updated_at:
+        example: "2024-01-01T00:00:00Z"
+        type: string
+    type: object
+  model.ProjectStats:
+    properties:
+      completed_projects:
+        example: 15
+        type: integer
+      ongoing_projects:
+        example: 20
+        type: integer
+      pending_projects:
+        example: 15
+        type: integer
+      projects_this_month:
+        example: 8
+        type: integer
+      recent_projects:
+        items:
+          $ref: '#/definitions/model.ProjectResponse'
+        type: array
+      total_projects:
+        example: 50
+        type: integer
+    type: object
+  model.ProjectUpdateRequest:
+    properties:
+      description:
+        example: 包括橱柜安装、瓷砖铺设、水电改造
+        type: string
+      end_date:
+        example: "2024-02-15T00:00:00Z"
+        type: string
+      gst:
+        example: 227.32
+        type: number
+      name:
+        example: 厨房装修项目
+        type: string
+      start_date:
+        example: "2024-01-15T00:00:00Z"
+        type: string
+      status:
+        enum:
+        - pending
+        - ongoing
+        - completed
+        example: ongoing
+        type: string
+      subtotal:
+        example: 2273.18
+        type: number
+      total_cost:
+        example: 2500.5
+        type: number
+    type: object
+  model.Quote:
+    properties:
+      created_at:
+        type: string
+      date:
+        type: string
+      details:
+        type: string
+      gst:
+        type: number
+      id:
+        type: integer
+      project:
+        allOf:
+        - $ref: '#/definitions/model.Project'
+        description: 关联关系
+      project_id:
+        type: integer
+      quote_number:
+        type: string
+      status:
+        type: string
+      subtotal:
+        type: number
+      total:
+        type: number
+      updated_at:
+        type: string
+      valid_until:
+        type: string
+    type: object
+  model.SupplierStats:
+    properties:
+      amount:
+        type: number
+      count:
+        type: integer
+      supplier:
+        type: string
+    type: object
+  model.UpdateExpenseRequest:
+    properties:
+      amount:
+        type: number
+      category:
+        type: string
+      date:
+        type: string
+      description:
+        type: string
+      supplier:
+        type: string
+    type: object
+  model.UpdateIncomeRequest:
+    properties:
+      amount:
+        type: number
+      date:
+        type: string
+      notes:
+        type: string
+      payment_method:
+        type: string
+    type: object
+  model.UpdateInvoiceRequest:
+    properties:
+      amount:
+        type: number
+      due_date:
+        type: string
+      invoice_number:
+        type: string
+      issued_date:
+        type: string
+      notes:
+        type: string
+    type: object
+  model.UpdateUserRequest:
+    properties:
+      avatar:
+        example: https://example.com/avatar.jpg
+        maxLength: 255
+        type: string
+      email:
+        example: john@example.com
+        type: string
+      first_name:
+        example: John
+        maxLength: 50
+        type: string
+      last_name:
+        example: Doe
+        maxLength: 50
+        type: string
+      phone:
+        example: "+1234567890"
+        maxLength: 20
+        type: string
+      role:
+        enum:
+        - admin
+        - user
+        example: user
+        type: string
+      status:
+        enum:
+        - active
+        - inactive
+        example: active
+        type: string
+    type: object
+  model.User:
+    properties:
+      avatar:
+        example: https://example.com/avatar.jpg
+        type: string
+      created_at:
+        example: "2023-01-01T00:00:00Z"
+        type: string
+      email:
+        example: admin@example.com
+        type: string
+      first_name:
+        description: 用户资料
+        example: John
+        type: string
+      id:
+        example: 1
+        type: integer
+      last_login_at:
+        description: 最后登录时间
+        example: "2023-01-01T00:00:00Z"
+        type: string
+      last_name:
+        example: Doe
+        type: string
+      phone:
+        example: "+1234567890"
+        type: string
+      role:
+        example: admin
+        type: string
+      status:
+        example: active
+        type: string
+      updated_at:
+        example: "2023-01-01T00:00:00Z"
+        type: string
+      username:
+        example: admin
+        type: string
+    type: object
+  model.UserListResponse:
+    properties:
+      page:
+        example: 1
+        type: integer
+      size:
+        example: 10
+        type: integer
+      total:
+        example: 100
+        type: integer
+      users:
+        items:
+          $ref: '#/definitions/model.User'
+        type: array
+    type: object
+host: localhost:8888
 info:
   contact:
     email: support@swagger.io
@@ -32,6 +1223,1315 @@ info:
   title: Backend API
   version: "1.0"
 paths:
+  /api/v1/customers:
+    get:
+      consumes:
+      - application/json
+      description: 分页获取客户列表
+      parameters:
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.CustomerListResponse'
+              type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 获取客户列表
+      tags:
+      - 客户管理
+    post:
+      consumes:
+      - application/json
+      description: 创建新的客户记录
+      parameters:
+      - description: 客户信息
+        in: body
+        name: customer
+        required: true
+        schema:
+          $ref: '#/definitions/model.CustomerCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: 创建成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.CustomerResponse'
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "409":
+          description: 客户已存在
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 创建客户
+      tags:
+      - 客户管理
+  /api/v1/customers/{customer_id}/projects:
+    get:
+      consumes:
+      - application/json
+      description: 获取指定客户的所有项目
+      parameters:
+      - description: 客户ID
+        in: path
+        name: customer_id
+        required: true
+        type: integer
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.ProjectListResponse'
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: 客户不存在
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 根据客户ID获取项目列表
+      tags:
+      - 项目管理
+  /api/v1/customers/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 删除指定客户
+      parameters:
+      - description: 客户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: 客户不存在
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 删除客户
+      tags:
+      - 客户管理
+    get:
+      consumes:
+      - application/json
+      description: 根据ID获取客户详细信息
+      parameters:
+      - description: 客户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.CustomerResponse'
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: 客户不存在
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 获取客户详情
+      tags:
+      - 客户管理
+    put:
+      consumes:
+      - application/json
+      description: 更新客户信息
+      parameters:
+      - description: 客户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 客户信息
+        in: body
+        name: customer
+        required: true
+        schema:
+          $ref: '#/definitions/model.CustomerUpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.CustomerResponse'
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: 客户不存在
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "409":
+          description: 客户信息冲突
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 更新客户
+      tags:
+      - 客户管理
+  /api/v1/customers/search:
+    get:
+      consumes:
+      - application/json
+      description: 根据条件搜索客户
+      parameters:
+      - description: 客户姓名
+        in: query
+        name: name
+        type: string
+      - description: 电话号码
+        in: query
+        name: phone
+        type: string
+      - description: 邮箱地址
+        in: query
+        name: email
+        type: string
+      - description: 地址
+        in: query
+        name: address
+        type: string
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 搜索成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.CustomerListResponse'
+              type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 搜索客户
+      tags:
+      - 客户管理
+  /api/v1/customers/stats:
+    get:
+      consumes:
+      - application/json
+      description: 获取客户统计信息
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.CustomerStats'
+              type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 获取客户统计
+      tags:
+      - 客户管理
+  /api/v1/line-items:
+    get:
+      consumes:
+      - application/json
+      description: 分页获取子项列表
+      parameters:
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.LineItemListResponse'
+              type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 获取子项列表
+      tags:
+      - 子项管理
+    post:
+      consumes:
+      - application/json
+      description: 创建新的项目子项记录
+      parameters:
+      - description: 子项信息
+        in: body
+        name: lineitem
+        required: true
+        schema:
+          $ref: '#/definitions/model.LineItemCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: 创建成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.LineItemResponse'
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: 项目不存在
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 创建子项
+      tags:
+      - 子项管理
+  /api/v1/line-items/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 删除指定子项
+      parameters:
+      - description: 子项ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: 子项不存在
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 删除子项
+      tags:
+      - 子项管理
+    get:
+      consumes:
+      - application/json
+      description: 根据ID获取子项详细信息
+      parameters:
+      - description: 子项ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.LineItemResponse'
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: 子项不存在
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 获取子项详情
+      tags:
+      - 子项管理
+    put:
+      consumes:
+      - application/json
+      description: 更新子项信息
+      parameters:
+      - description: 子项ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 子项信息
+        in: body
+        name: lineitem
+        required: true
+        schema:
+          $ref: '#/definitions/model.LineItemUpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.LineItemResponse'
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: 子项不存在
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 更新子项
+      tags:
+      - 子项管理
+  /api/v1/line-items/search:
+    get:
+      consumes:
+      - application/json
+      description: 根据条件搜索子项
+      parameters:
+      - description: 项目ID
+        in: query
+        name: project_id
+        type: integer
+      - description: 子项描述
+        in: query
+        name: description
+        type: string
+      - description: 子项分类
+        in: query
+        name: category
+        type: string
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 搜索成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.LineItemListResponse'
+              type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 搜索子项
+      tags:
+      - 子项管理
+  /api/v1/projects:
+    get:
+      consumes:
+      - application/json
+      description: 分页获取项目列表
+      parameters:
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.ProjectListResponse'
+              type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 获取项目列表
+      tags:
+      - 项目管理
+    post:
+      consumes:
+      - application/json
+      description: 创建新的项目记录
+      parameters:
+      - description: 项目信息
+        in: body
+        name: project
+        required: true
+        schema:
+          $ref: '#/definitions/model.ProjectCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: 创建成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.ProjectResponse'
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: 客户不存在
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 创建项目
+      tags:
+      - 项目管理
+  /api/v1/projects/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 删除指定项目
+      parameters:
+      - description: 项目ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: 项目不存在
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 删除项目
+      tags:
+      - 项目管理
+    get:
+      consumes:
+      - application/json
+      description: 根据ID获取项目详细信息
+      parameters:
+      - description: 项目ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.ProjectResponse'
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: 项目不存在
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 获取项目详情
+      tags:
+      - 项目管理
+    put:
+      consumes:
+      - application/json
+      description: 更新项目信息
+      parameters:
+      - description: 项目ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 项目信息
+        in: body
+        name: project
+        required: true
+        schema:
+          $ref: '#/definitions/model.ProjectUpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.ProjectResponse'
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: 项目不存在
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 更新项目
+      tags:
+      - 项目管理
+  /api/v1/projects/{project_id}/line-items:
+    get:
+      consumes:
+      - application/json
+      description: 获取指定项目的所有子项
+      parameters:
+      - description: 项目ID
+        in: path
+        name: project_id
+        required: true
+        type: integer
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.LineItemListResponse'
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: 项目不存在
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 根据项目ID获取子项列表
+      tags:
+      - 子项管理
+  /api/v1/projects/search:
+    get:
+      consumes:
+      - application/json
+      description: 根据条件搜索项目
+      parameters:
+      - description: 客户ID
+        in: query
+        name: customer_id
+        type: integer
+      - description: 项目名称
+        in: query
+        name: name
+        type: string
+      - description: 项目状态
+        in: query
+        name: status
+        type: string
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 搜索成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.ProjectListResponse'
+              type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 搜索项目
+      tags:
+      - 项目管理
+  /api/v1/projects/stats:
+    get:
+      consumes:
+      - application/json
+      description: 获取项目统计信息
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.ProjectStats'
+              type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: 获取项目统计
+      tags:
+      - 项目管理
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: 用户登录获取 JWT token
+      parameters:
+      - description: 登录信息
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/model.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 登录成功
+          schema:
+            $ref: '#/definitions/model.LoginResponse'
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "401":
+          description: 认证失败
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: 用户登录
+      tags:
+      - auth
+  /auth/profile:
+    get:
+      consumes:
+      - application/json
+      description: 获取当前登录用户的信息
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 用户信息
+          schema:
+            $ref: '#/definitions/model.User'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: 获取用户信息
+      tags:
+      - auth
+  /expenses:
+    get:
+      description: 获取支出记录列表，支持分页
+      parameters:
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.ExpenseListResponse'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 获取支出记录列表
+      tags:
+      - expenses
+    post:
+      consumes:
+      - application/json
+      description: 创建新的支出记录
+      parameters:
+      - description: 支出记录信息
+        in: body
+        name: expense
+        required: true
+        schema:
+          $ref: '#/definitions/model.CreateExpenseRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Expense'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 创建支出记录
+      tags:
+      - expenses
+  /expenses/{id}:
+    delete:
+      description: 删除指定的支出记录
+      parameters:
+      - description: 支出记录ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 删除支出记录
+      tags:
+      - expenses
+    get:
+      description: 根据ID获取支出记录详情
+      parameters:
+      - description: 支出记录ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Expense'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 获取支出记录详情
+      tags:
+      - expenses
+    put:
+      consumes:
+      - application/json
+      description: 更新支出记录信息
+      parameters:
+      - description: 支出记录ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 更新的支出记录信息
+        in: body
+        name: expense
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdateExpenseRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Expense'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 更新支出记录
+      tags:
+      - expenses
+  /expenses/category-stats:
+    get:
+      description: 获取支出类别统计信息
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  additionalProperties:
+                    $ref: '#/definitions/model.CategoryStats'
+                  type: object
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 获取类别统计
+      tags:
+      - expenses
+  /expenses/monthly-stats:
+    get:
+      description: 获取指定年份的月度支出统计
+      parameters:
+      - default: 2024
+        description: 年份
+        in: query
+        name: year
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.MonthlyExpenseStats'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 获取月度统计
+      tags:
+      - expenses
+  /expenses/project-stats:
+    get:
+      description: 获取项目支出统计信息
+      parameters:
+      - default: 10
+        description: 返回数量限制
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.ProjectExpenseStats'
+                  type: array
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 获取项目支出统计
+      tags:
+      - expenses
+  /expenses/search:
+    post:
+      consumes:
+      - application/json
+      description: 根据条件搜索支出记录
+      parameters:
+      - description: 搜索条件
+        in: body
+        name: search
+        required: true
+        schema:
+          $ref: '#/definitions/model.ExpenseSearchRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.ExpenseListResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 搜索支出记录
+      tags:
+      - expenses
+  /expenses/stats:
+    get:
+      description: 获取支出统计信息
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.ExpenseStats'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 获取支出统计
+      tags:
+      - expenses
+  /expenses/supplier-stats:
+    get:
+      description: 获取供应商支出统计信息
+      parameters:
+      - default: 10
+        description: 返回数量限制
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.SupplierStats'
+                  type: array
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 获取供应商统计
+      tags:
+      - expenses
   /health:
     get:
       consumes:
@@ -47,6 +2547,687 @@ paths:
       summary: Health check endpoint
       tags:
       - health
+  /incomes:
+    get:
+      description: 获取收入记录列表，支持分页
+      parameters:
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.IncomeListResponse'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 获取收入记录列表
+      tags:
+      - incomes
+    post:
+      consumes:
+      - application/json
+      description: 创建新的收入记录（支付记录）
+      parameters:
+      - description: 收入记录信息
+        in: body
+        name: income
+        required: true
+        schema:
+          $ref: '#/definitions/model.CreateIncomeRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Income'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 创建收入记录
+      tags:
+      - incomes
+  /incomes/{id}:
+    delete:
+      description: 删除指定的收入记录
+      parameters:
+      - description: 收入记录ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 删除收入记录
+      tags:
+      - incomes
+    get:
+      description: 根据ID获取收入记录详情
+      parameters:
+      - description: 收入记录ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Income'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 获取收入记录详情
+      tags:
+      - incomes
+    put:
+      consumes:
+      - application/json
+      description: 更新收入记录信息
+      parameters:
+      - description: 收入记录ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 更新的收入记录信息
+        in: body
+        name: income
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdateIncomeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Income'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 更新收入记录
+      tags:
+      - incomes
+  /incomes/monthly-stats:
+    get:
+      description: 获取指定年份的月度收入统计
+      parameters:
+      - default: 2024
+        description: 年份
+        in: query
+        name: year
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.MonthlyIncomeStats'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 获取月度统计
+      tags:
+      - incomes
+  /incomes/search:
+    post:
+      consumes:
+      - application/json
+      description: 根据条件搜索收入记录
+      parameters:
+      - description: 搜索条件
+        in: body
+        name: search
+        required: true
+        schema:
+          $ref: '#/definitions/model.IncomeSearchRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.IncomeListResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 搜索收入记录
+      tags:
+      - incomes
+  /incomes/stats:
+    get:
+      description: 获取收入统计信息
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.IncomeStats'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 获取收入统计
+      tags:
+      - incomes
+  /invoices:
+    get:
+      description: 获取发票列表，支持分页
+      parameters:
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.InvoiceListResponse'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 获取发票列表
+      tags:
+      - invoices
+    post:
+      consumes:
+      - application/json
+      description: 创建新的发票
+      parameters:
+      - description: 发票信息
+        in: body
+        name: invoice
+        required: true
+        schema:
+          $ref: '#/definitions/model.CreateInvoiceRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Invoice'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 创建发票
+      tags:
+      - invoices
+  /invoices/{id}:
+    delete:
+      description: 删除指定的发票
+      parameters:
+      - description: 发票ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 删除发票
+      tags:
+      - invoices
+    get:
+      description: 根据ID获取发票详情
+      parameters:
+      - description: 发票ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Invoice'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 获取发票详情
+      tags:
+      - invoices
+    put:
+      consumes:
+      - application/json
+      description: 更新发票信息
+      parameters:
+      - description: 发票ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 更新的发票信息
+        in: body
+        name: invoice
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdateInvoiceRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Invoice'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 更新发票
+      tags:
+      - invoices
+  /invoices/{id}/incomes:
+    get:
+      description: 获取指定发票的所有收入记录
+      parameters:
+      - description: 发票ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.IncomeListResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 获取发票的收入记录列表
+      tags:
+      - incomes
+  /invoices/{id}/recalculate:
+    post:
+      description: 基于关联的收入记录重新计算发票的已支付金额
+      parameters:
+      - description: 发票ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Invoice'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 重新计算已支付金额
+      tags:
+      - invoices
+  /invoices/{id}/status:
+    put:
+      consumes:
+      - application/json
+      description: 更新发票的状态
+      parameters:
+      - description: 发票ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 新状态
+        in: body
+        name: status
+        required: true
+        schema:
+          properties:
+            status:
+              type: string
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 更新发票状态
+      tags:
+      - invoices
+  /invoices/number/{invoice_number}:
+    get:
+      description: 根据发票编号获取发票详情
+      parameters:
+      - description: 发票编号
+        in: path
+        name: invoice_number
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Invoice'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 根据编号获取发票
+      tags:
+      - invoices
+  /invoices/search:
+    post:
+      consumes:
+      - application/json
+      description: 根据条件搜索发票
+      parameters:
+      - description: 搜索条件
+        in: body
+        name: search
+        required: true
+        schema:
+          $ref: '#/definitions/model.InvoiceSearchRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.InvoiceListResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 搜索发票
+      tags:
+      - invoices
+  /invoices/stats:
+    get:
+      description: 获取发票统计信息
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.InvoiceStats'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 获取发票统计
+      tags:
+      - invoices
+  /invoices/update-overdue:
+    post:
+      description: 批量更新逾期发票的状态
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 更新逾期发票状态
+      tags:
+      - invoices
   /ping:
     get:
       consumes:
@@ -62,8 +3243,475 @@ paths:
       summary: Ping endpoint
       tags:
       - ping
+  /projects/{id}/expenses:
+    get:
+      description: 获取指定项目的所有支出记录
+      parameters:
+      - description: 项目ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.ExpenseListResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 获取项目的支出记录列表
+      tags:
+      - expenses
+  /quotes/{id}/create-invoice:
+    post:
+      description: 基于已接受的报价自动创建发票
+      parameters:
+      - description: 报价ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Invoice'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 从报价创建发票
+      tags:
+      - invoices
+  /quotes/{id}/invoices:
+    get:
+      description: 获取指定报价的所有发票
+      parameters:
+      - description: 报价ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.InvoiceListResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.APIResponse'
+      summary: 获取报价的发票列表
+      tags:
+      - invoices
+  /users:
+    get:
+      consumes:
+      - application/json
+      description: 获取用户列表，支持分页
+      parameters:
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.UserListResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: 获取用户列表
+      tags:
+      - 用户管理
+    post:
+      consumes:
+      - application/json
+      description: 创建新用户
+      parameters:
+      - description: 用户信息
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/model.CreateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/model.User'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: 创建用户
+      tags:
+      - 用户管理
+  /users/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 删除用户（软删除）
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: 删除用户
+      tags:
+      - 用户管理
+    get:
+      consumes:
+      - application/json
+      description: 根据用户ID获取用户详情
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.User'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: 获取用户详情
+      tags:
+      - 用户管理
+    put:
+      consumes:
+      - application/json
+      description: 更新用户信息
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 用户信息
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.User'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: 更新用户
+      tags:
+      - 用户管理
+  /users/{id}/activate:
+    put:
+      consumes:
+      - application/json
+      description: 激活用户账户
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            properties:
+              message:
+                type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: 激活用户
+      tags:
+      - 用户管理
+  /users/{id}/deactivate:
+    put:
+      consumes:
+      - application/json
+      description: 停用用户账户
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            properties:
+              message:
+                type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: 停用用户
+      tags:
+      - 用户管理
+  /users/{id}/password:
+    put:
+      consumes:
+      - application/json
+      description: 修改用户密码
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 密码信息
+        in: body
+        name: request
+        required: true
+        schema:
+          properties:
+            new_password:
+              type: string
+            old_password:
+              type: string
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            properties:
+              message:
+                type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: 修改密码
+      tags:
+      - 用户管理
+  /users/search:
+    get:
+      consumes:
+      - application/json
+      description: 根据关键词搜索用户
+      parameters:
+      - description: 搜索关键词
+        in: query
+        name: q
+        required: true
+        type: string
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.UserListResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: 搜索用户
+      tags:
+      - 用户管理
+  /users/stats:
+    get:
+      consumes:
+      - application/json
+      description: 获取用户统计信息
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            properties:
+              active_users:
+                type: integer
+              total_users:
+                type: integer
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: 获取用户统计
+      tags:
+      - 用户管理
 securityDefinitions:
   ApiKeyAuth:
+    description: Type "Bearer" followed by a space and JWT token.
     in: header
     name: Authorization
     type: apiKey

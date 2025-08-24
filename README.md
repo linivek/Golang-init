@@ -71,8 +71,38 @@ make fmt
 
 ## API 端点
 
+### 公开接口（无需认证）
 - `GET /api/v1/health` - 健康检查
 - `GET /api/v1/ping` - 简单测试端点
+
+### 认证接口
+- `POST /api/v1/auth/login` - 用户登录
+
+### 受保护接口（需要 JWT 认证）
+- `GET /api/v1/auth/profile` - 获取用户信息
+- `GET /api/v1/protected/example` - 受保护的示例接口
+
+## 认证说明
+
+### 登录获取 Token
+```bash
+curl -X POST http://localhost:8080/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "username": "admin",
+    "password": "password"
+  }'
+```
+
+### 使用 Token 访问受保护接口
+```bash
+curl -X GET http://localhost:8080/api/v1/auth/profile \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"
+```
+
+### 测试账号
+- 用户名: `admin`, 密码: `password` (管理员角色)
+- 用户名: `user`, 密码: `password` (普通用户角色)
 
 ## 配置管理
 
@@ -128,4 +158,24 @@ make install-tools
 - ✅ 中间件支持 (CORS, 日志, 恢复)
 - ✅ 优雅关闭
 - ✅ 热重载开发
-- ✅ 清晰的项目结构
+- ✅ 清晰的项目结构## Swa
+gger 认证配置
+
+1. 访问 Swagger 文档：http://localhost:8080/swagger/index.html
+2. 点击右上角的 "Authorize" 按钮
+3. 在弹出的对话框中输入：`Bearer YOUR_JWT_TOKEN`
+4. 点击 "Authorize" 确认
+5. 现在可以测试需要认证的 API 接口
+
+### 获取测试 Token 的步骤：
+1. 在 Swagger 中找到 `/api/v1/auth/login` 接口
+2. 点击 "Try it out"
+3. 输入测试账号信息：
+   ```json
+   {
+     "username": "admin",
+     "password": "password"
+   }
+   ```
+4. 执行请求，复制返回的 `token` 字段
+5. 使用该 token 进行全局认证设置
