@@ -1,0 +1,23 @@
+server:
+  host: 0.0.0.0
+  port: 8080
+  mode: debug
+  read_timeout: 30
+  write_timeout: 30
+
+database:
+  driver: postgres
+  host: localhost
+  port: 5432
+  username: postgres
+  password: password
+  database: backend_app
+  ssl_mode: disable
+
+logger:
+  level: info
+  format: json
+
+jwt:
+  secret: your-secret-key
+  expire_time: 24
